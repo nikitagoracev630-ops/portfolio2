@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Никита Олегович — Python-разработчик</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C14;
+  --card:#13131E;
+  --border:rgba(255,255,255,0.06);
+  --accent:#3B82F6;
+  --accent2:#06B6D4;
+  --text:#F1F5F9;
+  --muted:#6B7280;
+  --green:#22C55E;
+  --r:16px;
+  --rs:10px;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;line-height:1.6;
+  overflow-x:hidden;
+}
+.wrap{
+  max-width:720px;margin:0 auto;padding:0 24px;
+  position:relative;z-index:1;
+}
+
+/* Header */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 0;border-bottom:1px solid var(--border);
+  margin-bottom:48px;
+}
+.header-l{display:flex;align-items:center;gap:10px}
+.header-av{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.header-nm{font-weight:600;font-size:15px}
+.header-rl{font-size:12px;color:var(--muted)}
+.header-r{display:flex;align-items:center;gap:12px}
+.header-tg{
+  display:flex;align-items:center;gap:6px;
+  color:var(--accent2);text-decoration:none;
+  font-size:13px;font-weight:500;
+  padding:6px 14px;
+  border:1px solid rgba(6,182,212,0.15);
+  border-radius:8px;
+  transition:all .2s;
+}
+.header-tg:hover{background:rgba(6,182,212,0.06);border-color:rgba(6,182,212,0.3)}
+
+/* Hero */
+.hero{
+  display:flex;gap:40px;align-items:flex-start;
+  margin-bottom:48px;
+}
+.hero-m{flex:1;min-width:0;padding-top:8px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;color:#00FF87;
+  background:rgba(34,197,94,0.06);
+  border:1px solid rgba(34,197,94,0.1);
+  border-radius:100px;
+  padding:4px 12px;
+  margin-bottom:20px;
+}
+.hero-badge::before{
+  content:'';width:5px;height:5px;
+  border-radius:50%;background:#00FF87;
+  animation:pls 2s infinite;
+}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,5vw,48px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin-bottom:16px;
+}
+.grad{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px rgba(0,255,135,0.4))}
+
+.hero p{
+  color:var(--muted);
+  font-size:16px;line-height:1.7;
+  margin-bottom:28px;
+  max-width:480px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+
+.cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);
+  color:#fff;text-decoration:none;
+  padding:13px 26px;border-radius:var(--rs);
+  font-weight:600;font-size:14px;
+  transition:all .2s;
+}
+.cta:hover{background:#2563EB;transform:translateY(-1px)}
+.cta-g{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--text);text-decoration:none;
+  padding:13px 20px;border-radius:var(--rs);
+  font-weight:500;font-size:14px;
+  border:1px solid var(--border);
+  transition:all .2s;
+}
+.cta-g:hover{border-color:var(--accent);color:var(--accent)}
+.tg-i{width:17px;height:17px;fill:currentColor}
+
+.hero-feat{
+  display:flex;flex-wrap:wrap;gap:6px 20px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+.hero-feat span{
+  font-size:13px;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+}
+.hero-feat .d{width:3px;height:3px;border-radius:50%;background:var(--accent2)}
+
+/* 3D bot */
+.hero-r{flex-shrink:0}
+.three-wrap{
+  width:140px;height:140px;
+  border-radius:18px;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%, #111128 0%, var(--bg) 70%);
+  border:1px solid var(--border);
+  cursor:grab;user-select:none;
+}
+.three-wrap canvas{width:100%!important;height:100%!important;display:block}
+
+/* Quiz */
+.qz{
+  background:linear-gradient(135deg,rgba(59,130,246,0.03),rgba(6,182,212,0.03));
+  border:1px solid rgba(59,130,246,0.08);
+  border-radius:var(--r);
+  padding:28px 32px;
+  position:relative;overflow:hidden;
+  margin-bottom:4px;
+}
+.qz::before{
+  content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.qz-in{position:relative;z-index:1}
+.qz-label{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:4px;
+}
+.qz h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:800;line-height:1.15;
+  margin-bottom:4px;
+}
+.qz-sub{color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.6}
+.qz-progress{
+  display:flex;gap:6px;margin-bottom:20px;
+}
+.qz-prog{
+  flex:1;height:3px;border-radius:2px;
+  background:var(--border);transition:background .3s;
+}
+.qz-prog._f{background:var(--accent)}
+
+.qz-step{display:none}
+.qz-step._a{display:block}
+.qz-step h3{font-size:15px;font-weight:600;margin-bottom:12px}
+
+.qz-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qz-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rs);padding:18px;
+  cursor:pointer;transition:all .2s;user-select:none;
+  text-align:center;
+}
+.qz-card:hover{border-color:rgba(59,130,246,0.15);transform:translateY(-1px)}
+.qz-card._s{border-color:var(--accent);background:rgba(59,130,246,0.06);box-shadow:0 0 0 1px var(--accent)}
+.qz-card .qe{font-size:28px;margin-bottom:6px}
+.qz-card h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.qz-card p{font-size:12px;color:var(--muted);line-height:1.4}
+
+.qz-chk{display:grid;gap:8px}
+.qz-chk label{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--rs);padding:12px 14px;
+  cursor:pointer;transition:all .2s;
+}
+.qz-chk label:hover{border-color:rgba(59,130,246,0.15)}
+.qz-chk input{position:absolute;opacity:0;width:0;height:0}
+.qz-chk .qcb{
+  width:18px;height:18px;border-radius:4px;
+  border:2px solid var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .2s;
+}
+.qz-chk .qcb::after{content:'✓';color:transparent;font-size:12px;font-weight:700;transition:color .2s}
+.qz-chk input:checked~.qcb{border-color:var(--accent);background:var(--accent)}
+.qz-chk input:checked~.qcb::after{color:#fff}
+.qz-chk label._c{border-color:rgba(59,130,246,0.2);background:rgba(59,130,246,0.04)}
+.qz-chk .qct{display:flex;flex-direction:column}
+.qz-chk .qct strong{font-size:13px;font-weight:600}
+.qz-chk .qct span{font-size:12px;color:var(--muted)}
+
+.qz-nav{
+  display:flex;gap:10px;margin-top:16px;
+}
+.qz-nav .cta{flex:1;justify-content:center}
+.qz-nav .cta-g{flex:1;justify-content:center}
+
+/* Result */
+.qz-res{
+  display:none;margin-top:16px;
+  animation:fadeIn .4s ease;
+}
+.qz-res._a{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.qz-rb{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rs);padding:20px;
+  text-align:center;
+}
+.qz-rb .qe{font-size:36px;margin-bottom:6px}
+.qz-rb h4{font-size:16px;font-weight:700;margin-bottom:2px}
+.qz-rb .qz-price-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.qz-rb .qz-price{font-size:20px;font-weight:800;color:var(--accent2);margin-bottom:4px}
+.qz-rb p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.qz-rb .cta{width:100%;justify-content:center}
+
+@media(max-width:640px){
+  .qz-cards{grid-template-columns:1fr}
+  .qz{padding:24px 20px}
+  .qz h2{font-size:20px}
+}
+
+/* Sections */
+.sec{padding:36px 0}
+.sl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.st{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;margin-bottom:18px}
+.hr{border:none;border-top:1px solid var(--border);margin:2px 0}
+
+/* Demo bots */
+.dn{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--muted);
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:var(--rs);
+  margin-bottom:16px;
+}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dc{
+  text-decoration:none;color:var(--text);display:block;
+  padding:20px;border-radius:var(--r);
+  border:1px solid var(--border);
+  transition:all .25s;
+}
+.dc:hover{transform:translateY(-3px);border-color:rgba(59,130,246,0.1);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.dc._1{background:linear-gradient(135deg,#0E0A1A,#181030)}
+.dc._2{background:linear-gradient(135deg,#081420,#102235)}
+.de{font-size:26px;margin-bottom:8px}
+.dc h3{font-size:15px;font-weight:600;margin-bottom:3px}
+.dc p{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:12px}
+.db{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--text);
+  padding:5px 12px;border-radius:8px;
+  border:1px solid var(--border);
+  transition:all .2s;
+}
+.dc:hover .db{border-color:rgba(59,130,246,0.15);background:rgba(59,130,246,0.06)}
+
+/* Services */
+.sg{display:grid;gap:8px}
+.sc{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rs);
+  padding:16px 18px;display:flex;align-items:flex-start;gap:12px;
+  transition:all .2s;
+}
+.sc:hover{transform:translateY(-1px);border-color:rgba(59,130,246,0.08)}
+.si{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(59,130,246,0.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.sc h3{font-size:14px;font-weight:600;margin-bottom:1px}
+.sc p{color:var(--muted);font-size:13px;line-height:1.5}
+
+/* Server */
+.sv{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 18px;margin-top:14px;
+  border:1px solid var(--border);
+  border-radius:var(--rs);
+  background:var(--card);
+}
+.sv-i{font-size:16px;flex-shrink:0;margin-top:1px}
+.sv h4{font-size:13px;font-weight:600;margin-bottom:1px}
+.sv p{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* Process */
+.pg{display:grid;gap:0}
+.pc{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+.pc:last-child{border-bottom:none}
+.pn{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(59,130,246,0.06);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:10px;font-weight:700;
+  color:var(--accent);flex-shrink:0;margin-top:2px;
+}
+.pc h3{font-size:14px;font-weight:600;margin-bottom:1px}
+.pc p{color:var(--muted);font-size:13px;line-height:1.5}
+
+/* FAQ */
+.fq{display:grid;gap:5px}
+.fi{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rs);overflow:hidden;
+}
+.fqq{
+  padding:14px 16px;font-size:14px;font-weight:500;
+  cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;user-select:none;gap:10px;
+}
+.fqq::after{content:'+';font-size:16px;color:var(--muted);transition:transform .2s}
+.fi.open .fqq::after{transform:rotate(45deg);color:var(--accent)}
+.fqa{display:none;padding:0 16px 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.fi.open .fqa{display:block}
+
+/* Contact */
+.cn{text-align:center;padding:48px 0 64px}
+.cn h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:800;margin-bottom:8px}
+.cn p{color:var(--muted);margin-bottom:22px;font-size:14px}
+.cn a{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#fff;text-decoration:none;
+  padding:13px 28px;border-radius:var(--rs);
+  font-weight:600;font-size:14px;
+  transition:all .2s;
+}
+.cn a:hover{background:#2563EB}
+
+footer{border-top:1px solid var(--border);padding:20px 0;text-align:center;color:var(--muted);font-size:12px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .header{margin-bottom:28px}
+  .header-rl{display:none}
+  .header-tg span{display:none}
+
+  .hero{flex-direction:column-reverse;gap:20px;margin-bottom:32px}
+  .hero-r{align-self:flex-end}
+  .three-wrap{width:100px;height:100px;border-radius:14px}
+  .hero-m{padding-top:0}
+  .hero h1{font-size:clamp(26px,8vw,36px)}
+  .hero p{max-width:100%}
+  .hero-actions{flex-direction:column}
+  .hero-actions .cta,.hero-actions .cta-g{width:100%;justify-content:center}
+
+  .dg{grid-template-columns:1fr}
+  .sec{padding:24px 0}
+  .cn{padding:32px 0 40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-l">
+      <div class="header-av">⚡</div>
+      <div>
+        <div class="header-nm">Никита Олегович</div>
+        <div class="header-rl">Python-разработчик</div>
+      </div>
+    </div>
+    <div class="header-r">
+      <a class="header-tg" href="https://t.me/noobszs">
+        <svg class="tg-i" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.322 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.826.159z"/></svg>
+        <span>@noobszs</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-m">
+      <div class="hero-badge">Свободен для заказов</div>
+      <h1>Делаю Telegram-ботов<br>и сайты на <span class="grad">Python</span></h1>
+      <p>Боты для записи клиентов, рассылок, магазинов. Сайты-визитки, админки, интеграции. Разработка под ключ — от 1 дня.</p>
+      <div class="hero-actions">
+        <a class="cta" href="https://t.me/noobszs">
+          <svg class="tg-i" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.322 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.826.159z"/></svg>
+          Написать в Telegram
+        </a>
+        <a class="cta-g" href="#portfolio">Примеры работ</a>
+      </div>
+      <div class="hero-feat">
+        <span><span class="d"></span> Цена фиксируется</span>
+        <span><span class="d"></span> Срок — от 1 дня</span>
+        <span><span class="d"></span> Поддержка 2 недели</span>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="three-wrap" id="robot-wrap"><canvas id="three-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="qz">
+    <div class="qz-in">
+      <div class="qz-label">Бесплатный расчёт</div>
+      <h2>Рассчитайте стоимость <span class="grad">за 30 секунд</span></h2>
+      <div class="qz-sub">Ответьте на 2 вопроса — получите примерную цену</div>
+      <div class="qz-progress">
+        <div class="qz-prog _f" id="qp1"></div>
+        <div class="qz-prog" id="qp2"></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="qz-step _a" id="qs1">
+        <h3>Что нужно сделать?</h3>
+        <div class="qz-cards">
+          <div class="qz-card" data-val="booking" onclick="qzPick1('booking')">
+            <div class="qe">📅</div>
+            <h4>Бот для записи</h4>
+            <p>Запись клиентов, кабинет мастера, управление расписанием</p>
+          </div>
+          <div class="qz-card" data-val="custom" onclick="qzPick1('custom')">
+            <div class="qe">⚙️</div>
+            <h4>Индивидуальный проект</h4>
+            <p>Интернет-магазин, CRM, интеграции, нестандартная логика</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="qz-step" id="qs2">
+        <h3>Какие функции нужны дополнительно?</h3>
+        <div class="qz-chk">
+          <label>
+            <input type="checkbox" id="cbBase" onchange="qzToggleBase()">
+            <div class="qcb"></div>
+            <div class="qct"><strong>✅ Только базовые функции</strong><span>Запись клиентов + кабинет администратора</span></div>
+          </label>
+          <div style="height:1px;background:var(--border);margin:0 0 4px 0"></div>
+          <label>
+            <input type="checkbox" class="cbExtra" onchange="qzUpdate()">
+            <div class="qcb"></div>
+            <div class="qct"><strong>💳 Онлайн-оплата</strong><span>Kaspi, картой, Apple Pay</span></div>
+          </label>
+          <label>
+            <input type="checkbox" class="cbExtra" onchange="qzUpdate()">
+            <div class="qcb"></div>
+            <div class="qct"><strong>📬 Рассылки и напоминания</strong><span>Автоматические уведомления клиентам</span></div>
+          </label>
+          <label>
+            <input type="checkbox" class="cbExtra" onchange="qzUpdate()">
+            <div class="qcb"></div>
+            <div class="qct"><strong>🔗 Интеграция с CRM / Google Sheets</strong><span>Экспорт данных, синхронизация</span></div>
+          </label>
+        </div>
+        <div class="qz-nav">
+          <button class="cta-g" onclick="qzGo(1)">← Назад</button>
+          <button class="cta" onclick="qzCalc()">Рассчитать →</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="qz-res" id="qzr">
+        <div class="qz-rb">
+          <div class="qe" id="qrEmoji">💰</div>
+          <h4 id="qrTitle">Ваш проект — средняя сложность</h4>
+          <div class="qz-price-label">Примерная цена</div>
+          <div class="qz-price" id="qrPrice">от 25 000 ₸</div>
+          <p id="qrDesc">Срок разработки: 2–3 дня. Всё включено: разработка, установка на сервер, 2 недели поддержки.</p>
+          <a class="cta" id="qrLink" href="https://t.me/noobszs" target="_blank">
+            <svg class="tg-i" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.322 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.826.159z"/></svg>
+            Получить точный расчёт
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="hr">
+
+  <!-- PORTFOLIO -->
+  <div class="sec" id="portfolio">
+    <div class="sl">Примеры</div>
+    <div class="st">Демо-боты</div>
+    <div class="dn">⚠️ Тестовые — сделаны для примера, не завершены до конца.</div>
+    <div class="dg">
+      <a class="dc _1" href="https://t.me/ELENAN22AIL_BOt" target="_blank">
+        <div class="de">💅</div>
+        <h3>Маникюрный салон</h3>
+        <p>Запись, кабинет мастера, управление услугами, напоминания.</p>
+        <div class="db">@ELENAN22AIL_BOt →</div>
+      </a>
+      <a class="dc _2" href="https://t.me/Sergey_Barber_bot" target="_blank">
+        <div class="de">✂️</div>
+        <h3>Барбершоп</h3>
+        <p>Запись на стрижку, уведомления мастеру, кабинет администратора.</p>
+        <div class="db">@Sergey_Barber_bot →</div>
+      </a>
+    </div>
+  </div>
+
+  <hr class="hr">
+
+  <!-- SERVICES -->
+  <div class="sec" id="services">
+    <div class="sl">Услуги</div>
+    <div class="st">Что делаю</div>
+    <div class="sg">
+      <div class="sc"><div class="si">📅</div><div><h3>Бот для записи</h3><p>Выбор услуги, даты, времени — уведомление вам. С онлайн-оплатой и кабинетом.</p></div></div>
+      <div class="sc"><div class="si">🤖</div><div><h3>Автоматизация</h3><p>Рассылки, напоминания, заявки, меню услуг — всё через Telegram.</p></div></div>
+      <div class="sc"><div class="si">🌐</div><div><h3>Сайты и приложения</h3><p>Лендинги, личные кабинеты, админ-панели для бизнеса.</p></div></div>
+      <div class="sc"><div class="si">🔗</div><div><h3>Интеграции</h3><p>Telegram + CRM, Google Sheets, платежи, любые API.</p></div></div>
+    </div>
+    <div class="sv">
+      <div class="sv-i">🖥️</div>
+      <div>
+        <h4>Аренда сервера — 2 999 ₸/месяц</h4>
+        <p>Плата владельцу сервера за работу бота 24/7. Если есть свой сервер — бесплатно.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="hr">
+
+  <!-- PROCESS -->
+  <div class="sec" id="process">
+    <div class="sl">Процесс</div>
+    <div class="st">Как работаем</div>
+    <div class="pg">
+      <div class="pc"><div class="pn">01</div><div><h3>Обсуждаем</h3><p>Вы описываете задачу — я предлагаю решение, цену и сроки.</p></div></div>
+      <div class="pc"><div class="pn">02</div><div><h3>Разрабатываю</h3><p>Делаю под вас. 1–3 дня. Вы следите за прогрессом.</p></div></div>
+      <div class="pc"><div class="pn">03</div><div><h3>Запускаю</h3><p>Устанавливаю на сервер. Бот работает 24/7 без вашего участия.</p></div></div>
+      <div class="pc"><div class="pn">04</div><div><h3>Поддерживаю</h3><p>2 недели бесплатных фиксов. Дальше — на связи.</p></div></div>
+    </div>
+  </div>
+
+  <hr class="hr">
+
+  <!-- FAQ -->
+  <div class="sec" id="faq">
+    <div class="sl">Вопросы</div>
+    <div class="st">Часто спрашивают</div>
+    <div class="fq">
+      <div class="fi"><div class="fqq">Сколько времени занимает разработка?</div><div class="fqa">В среднем 1–3 дня. Простой бот (например, для сбора заявок) можно сделать за один день. Бот с записью клиентов, кабинетом администратора и рассылками — 2–3 дня. Если нужна интеграция с CRM, платежами или сложная логика — до недели. Срок фиксируется сразу и не меняется.</div></div>
+      <div class="fi"><div class="fqq">Бот будет работать без моего компьютера?</div><div class="fqa">Да. После разработки я устанавливаю бота на сервер, и он работает круглосуточно, 7 дней в неделю. Вам не нужно держать компьютер включённым, разбираться в хостинге или настраивать что-либо. Просто пользуетесь. Единственное, что может потребоваться от вас — раз в месяц пополнять аренду сервера, если не хотите оплачивать сразу за год.</div></div>
+      <div class="fi"><div class="fqq">Сколько стоит аренда сервера?</div><div class="fqa">2 999 ₸/месяц. Это плата за виртуальный сервер, на котором круглосуточно работает ваш бот. Деньги идут владельцу сервера, а не мне. Если у вас уже есть свой сервер или VPS — я могу разместить бота там бесплатно. Также возможна оплата сразу за 6 или 12 месяцев со скидкой.</div></div>
+      <div class="fi"><div class="fqq">Смогу ли сам менять услуги и цены?</div><div class="fqa">Да. У каждого бота есть кабинет администратора прямо в Telegram. Там вы можете добавлять, удалять и редактировать услуги, менять цены и описания, просматривать записи клиентов, отмечать выполненные заказы и общаться с клиентами. Всё интуитивно понятно — я покажу как пользоваться после запуска.</div></div>
+      <div class="fi"><div class="fqq">Для какого бизнеса делаете ботов?</div><div class="fqa">Для любого, где нужна запись клиентов или автоматизация: салоны красоты, барбершопы, врачи, стоматологии, фитнес-тренеры, кафе и рестораны, автомастерские, клининговые компании, онлайн-школы, мастера по ремонту, юристы и консультанты. Если сомневаетесь, подходит ли ваш бизнес — напишите, я подскажу.</div></div>
+    </div>
+  </div>
+
+  <hr class="hr">
+
+  <!-- CONTACT -->
+  <div class="cn" id="contact">
+    <h2>Давайте обсудим проект 👋</h2>
+    <p>Напишите в Telegram — отвечу в течение часа. Покажу демо, назову цену.</p>
+    <a href="https://t.me/noobszs">
+      <svg class="tg-i" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.322 14.4l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.826.159z"/></svg>
+      @noobszs
+    </a>
+  </div>
+</div>
+
+<footer><div class="wrap">Никита Олегович · Python-разработчик</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.querySelectorAll('.fqq').forEach(q=>{
+  q.addEventListener('click',()=>q.parentElement.classList.toggle('open'));
+});
+// Quiz
+let qzType = '';
+let qzFeatures = [];
+
+function qzPick1(val) {
+  document.querySelectorAll('#qs1 .qz-card').forEach(c => c.classList.remove('_s'));
+  document.querySelector(`#qs1 .qz-card[data-val="${val}"]`).classList.add('_s');
+  qzType = val;
+  qzGo(2);
+}
+
+function qzGo(s) {
+  document.querySelectorAll('.qz-step').forEach(st => st.classList.remove('_a'));
+  document.getElementById('qs' + s).classList.add('_a');
+  document.querySelectorAll('.qz-prog').forEach((p, i) => p.classList.toggle('_f', i < s));
+  if (s === 2) qzUpdate();
+}
+
+function qzToggleBase() {
+  const base = document.getElementById('cbBase');
+  if (base.checked) {
+    document.querySelectorAll('.cbExtra').forEach(cb => { cb.checked = false; cb.parentElement.classList.remove('_c'); });
+  }
+  qzUpdate();
+}
+
+function qzUpdate() {
+  const extras = document.querySelectorAll('.cbExtra');
+  const base = document.getElementById('cbBase');
+  const anyExtra = Array.from(extras).some(cb => cb.checked);
+  if (anyExtra && base.checked) {
+    base.checked = false;
+    base.parentElement.classList.remove('_c');
+  }
+  const labels = ['payment', 'mailing', 'crm'];
+  qzFeatures = [];
+  extras.forEach((cb, i) => {
+    cb.parentElement.classList.toggle('_c', cb.checked);
+    if (cb.checked) qzFeatures.push(labels[i]);
+  });
+  base.parentElement.classList.toggle('_c', base.checked);
+}
+
+function qzCalc() {
+  const isCustom = qzType === 'custom';
+  const hasPayment = qzFeatures.includes('payment');
+  const hasMailing = qzFeatures.includes('mailing');
+  const hasCRM = qzFeatures.includes('crm');
+  const extras = hasPayment + hasMailing + hasCRM;
+
+  let level, price, emoji, desc;
+
+  if (isCustom) {
+    level = 'Индивидуальный проект';
+    price = 'от 50 000 ₸';
+    emoji = '🚀';
+    desc = 'Срок разработки: от 3 дней. Полный цикл: анализ, проектирование, разработка, тестирование, запуск.';
+  } else if (extras === 0) {
+    level = 'Простой проект';
+    price = 'от 15 000 ₸';
+    emoji = '✅';
+    desc = 'Срок разработки: 1–2 дня. Базовая версия с кабинетом администратора.';
+  } else if (extras === 1) {
+    level = 'Средний проект';
+    price = 'от 25 000 ₸';
+    emoji = '💰';
+    desc = 'Срок разработки: 2–3 дня. Всё включено: разработка, установка на сервер, 2 недели поддержки.';
+  } else {
+    level = 'Насыщенный проект';
+    price = 'от 35 000 ₸';
+    emoji = '🔥';
+    desc = 'Срок разработки: 3–4 дня. Полный функционал с оплатой, рассылками и интеграциями.';
+  }
+
+  const typeLabel = isCustom ? 'Индивидуальный проект' : 'Бот для записи клиентов';
+  const featLabels = [];
+  if (qzFeatures.length === 0) featLabels.push('Базовая версия');
+  if (hasPayment) featLabels.push('Онлайн-оплата');
+  if (hasMailing) featLabels.push('Рассылки и напоминания');
+  if (hasCRM) featLabels.push('Интеграция с CRM / Google Sheets');
+
+  const msg = encodeURIComponent('Здравствуйте! Хотел(а) бы узнать поподробнее насчет бота.');
+
+  document.getElementById('qrEmoji').textContent = emoji;
+  document.getElementById('qrTitle').textContent = 'Ваш проект — ' + level;
+  document.getElementById('qrPrice').textContent = price;
+  document.getElementById('qrDesc').textContent = desc;
+  document.getElementById('qrLink').href = 'https://t.me/noobszs?text=' + msg;
+
+  document.getElementById('qzr').classList.add('_a');
+  document.getElementById('qzr').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 3D Robot
+(function(){
+  const c=document.getElementById('three-canvas'),w=document.getElementById('robot-wrap');
+  if(!c||!w)return;
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  r.setClearColor(0,0);
+  const s=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(38,1,0.1,100);
+  cam.position.set(0,0.7,5.0);cam.lookAt(0,0.2,0);
+
+  const bM=new THREE.MeshPhongMaterial({color:0x14142A,emissive:0x08081A,shininess:60});
+  const aM=new THREE.MeshPhongMaterial({color:0x3B82F6,emissive:0x1E3A8A,shininess:120});
+  const gM=new THREE.MeshBasicMaterial({color:0x3B82F6,transparent:true,opacity:0.9});
+  const eM=new THREE.MeshPhongMaterial({color:0xFFFFFF,emissive:0x3B82F6,shininess:200});
+  const dM=new THREE.MeshPhongMaterial({color:0x111128,shininess:30});
+
+  const bot=new THREE.Group();s.add(bot);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,0.85),bM);body.position.y=0;bot.add(body);
+  const scr=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.65,0.04),new THREE.MeshPhongMaterial({color:0x0A0A1A,emissive:0x1A0A3A,shininess:200}));scr.position.set(0,0.18,0.45);bot.add(scr);
+  for(let i=0;i<4;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(0.55-i*0.1,0.02,0.01),new THREE.MeshBasicMaterial({color:[0x3B82F6,0x06B6D4,0x3B82F6,0x93C5FD][i],transparent:true,opacity:0.6}));l.position.set(-0.03+i*0.02,0.26-i*0.14,0.47);bot.add(l);}
+  [[-0.25,-0.32,0xEF4444],[0,-0.32,0x22C55E],[0.25,-0.32,0xF59E0B]].forEach(b=>{const n=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.03,16),new THREE.MeshPhongMaterial({color:b[2],emissive:b[2],emissiveIntensity:0.2}));n.position.set(b[0],b[1],0.45);n.rotation.x=Math.PI/2;bot.add(n);});
+  bot.add(new THREE.Mesh(new THREE.BoxGeometry(1.42,0.07,0.87),aM)).position.y=-0.45;
+
+  const head=new THREE.Group();head.position.y=1.05;bot.add(head);
+  head.add(new THREE.Mesh(new THREE.BoxGeometry(1.15,0.9,0.8),bM));
+  [-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.3,0.45),dM);e.position.set(s*0.6,0,0);head.add(e);});
+  [-0.23,0.23].forEach(x=>{const sk=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.18,0.04),dM);sk.position.set(x,0.08,0.42);head.add(sk);const eye=new THREE.Mesh(new THREE.CircleGeometry(0.09,32),eM);eye.position.set(x,0.08,0.45);head.add(eye);const pl=new THREE.Mesh(new THREE.CircleGeometry(0.035,32),new THREE.MeshBasicMaterial({color:0x1E3A8A}));pl.position.set(x,0.08,0.46);head.add(pl);const sh=new THREE.Mesh(new THREE.CircleGeometry(0.012,16),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.6}));sh.position.set(x+0.03,0.11,0.47);head.add(sh);});
+  for(let i=0;i<5;i++){const seg=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.022,0.012),new THREE.MeshBasicMaterial({color:0x3B82F6}));const a=(i-2)*0.15;seg.position.set(a*0.95,-0.06+Math.abs(a)*0.06,0.42);head.add(seg);}
+  const as=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.25,8),new THREE.MeshPhongMaterial({color:0x93C5FD,emissive:0x1E3A8A,shininess:80}));as.position.set(0,0.58,0);head.add(as);
+  const ab=new THREE.Mesh(new THREE.SphereGeometry(0.05,16,16),gM);ab.position.set(0,0.73,0);head.add(ab);
+  const ag=new THREE.PointLight(0x3B82F6,0.5,1.2);ag.position.set(0,0.73,0);head.add(ag);
+
+  [-1,1].forEach(s=>{const g=new THREE.Group();const ua=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.5,0.18),bM);ua.position.y=-0.25;g.add(ua);g.add(new THREE.Mesh(new THREE.SphereGeometry(0.1,12,12),aM)).position.y=-0.55;const la=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.4,0.16),bM);la.position.y=-0.8;g.add(la);g.add(new THREE.Mesh(new THREE.BoxGeometry(0.2,0.1,0.2),dM)).position.y=-1.05;g.position.set(s*0.88,0.18,0);g.rotation.z=s*0.1;bot.add(g);});
+  [-0.22,0.22].forEach(x=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(0.25,0.45,0.25),bM)).position.y=-0.2;g.add(new THREE.Mesh(new THREE.SphereGeometry(0.12,12,12),aM)).position.y=-0.48;g.add(new THREE.Mesh(new THREE.BoxGeometry(0.2,0.35,0.2),bM)).position.y=-0.72;g.add(new THREE.Mesh(new THREE.BoxGeometry(0.28,0.08,0.32),dM)).position.set(0,-0.95,0.04);g.position.set(x,-0.78,0);bot.add(g);});
+
+  const pl=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.3,0.035,32),new THREE.MeshPhongMaterial({color:0x0D0D1A,transparent:true,opacity:0.4}));pl.position.y=-1.4;bot.add(pl);
+  const rng=new THREE.Mesh(new THREE.TorusGeometry(1.22,0.018,8,64),new THREE.MeshBasicMaterial({color:0x3B82F6,transparent:true,opacity:0.3}));rng.position.y=-1.38;rng.rotation.x=Math.PI/2;bot.add(rng);
+
+  const ptG=new THREE.BufferGeometry();const ptP=new Float32Array(70*3);
+  for(let i=0;i<70;i++){ptP[i*3]=(Math.random()-0.5)*6;ptP[i*3+1]=(Math.random()-0.5)*6;ptP[i*3+2]=(Math.random()-0.5)*6;}
+  ptG.setAttribute('position',new THREE.BufferAttribute(ptP,3));
+  s.add(new THREE.Points(ptG,new THREE.PointsMaterial({color:0x3B82F6,size:0.015,transparent:true,opacity:0.25})));
+
+  s.add(new THREE.AmbientLight(0x334466,0.5));
+  const mL=new THREE.DirectionalLight(0xffffff,0.8);mL.position.set(3,5,4);s.add(mL);
+  const fL=new THREE.PointLight(0x3B82F6,0.7,10);fL.position.set(-3,2,2);s.add(fL);
+  const rL=new THREE.PointLight(0x06B6D4,0.4,8);rL.position.set(2,-1,-3);s.add(rL);
+
+  function resize(){const cw=w.clientWidth||140,ch=w.clientHeight||140;r.setSize(cw,ch);cam.aspect=cw/ch;cam.updateProjectionMatrix();}
+  resize();
+  let drag=false,px=0,py=0,vx=0,vy=0;
+  w.addEventListener('mousedown',e=>{drag=true;px=e.clientX;py=e.clientY;});
+  window.addEventListener('mouseup',()=>drag=false);
+  window.addEventListener('mousemove',e=>{if(!drag)return;vy=(e.clientX-px)*0.01;vx=(e.clientY-py)*0.006;bot.rotation.y+=vy;bot.rotation.x=Math.max(-0.4,Math.min(0.4,bot.rotation.x+vx));px=e.clientX;py=e.clientY;});
+  w.addEventListener('touchstart',e=>{drag=true;px=e.touches[0].clientX;py=e.touches[0].clientY;});
+  window.addEventListener('touchend',()=>drag=false);
+  window.addEventListener('touchmove',e=>{if(!drag)return;vy=(e.touches[0].clientX-px)*0.01;vx=(e.touches[0].clientY-py)*0.006;bot.rotation.y+=vy;bot.rotation.x=Math.max(-0.4,Math.min(0.4,bot.rotation.x+vx));px=e.touches[0].clientX;py=e.touches[0].clientY;});
+
+  let t=0;
+  function anim(){
+    requestAnimationFrame(anim);
+    t+=0.016;
+    if(!drag){vy*=0.95;vx*=0.95;bot.rotation.y+=0.005+vy;bot.rotation.x+=vx;}
+    const blink=(Math.sin(t*0.7)>0.97)?Math.max(0.1,1-(Math.sin(t*0.7)-0.97)*50):1;
+    head.children.forEach(c=>{if(c.geometry&&c.geometry.type==='CircleGeometry')c.scale.y=blink;});
+    bot.position.y=Math.sin(t*0.8)*0.03;head.rotation.z=Math.sin(t*0.5)*0.02;
+    ag.intensity=0.3+Math.sin(t*3)*0.2;ab.material.opacity=0.6+Math.sin(t*3)*0.2;
+    rng.rotation.z+=0.01;fL.position.x=Math.sin(t*0.4)*3;fL.position.z=Math.cos(t*0.4)*2;
+    r.render(s,cam);
+  }
+  anim();
+  window.addEventListener('resize',resize);
+})();
+</script>
+</body>
+</html>
